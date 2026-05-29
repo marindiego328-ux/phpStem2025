@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es-mx">
+<head>
+<meta charset="UTF-8">
+<title>IntroPhp7 Grupo XA</title>
+<link rel="stylesheet" href="css/estilos.css"/>
+<link rel="stylesheet" href="css/menu.css"/>
+<link rel="stylesheet" href="css/problemas.css"/>
+<link href="https://fonts.googleapis.com/css?family=Rambla" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css?family=Comfortaa" rel="stylesheet">
+</head>
+<body>
+<section class="wrapper">
+<header>
+<h1 class="logo"><a href="index.html">phpStem</a></h1>
+<nav>
+<ul>
+<li><a href="index.php" class="current">Inicio</a></li>
+<li><a href=acercade.php>Acerca de</a></li>
+</ul>
+</nav>
+</header>
+<section id="contenedor">
+<section class="problema">
+<h2>Problema: Cambio de volumen y densidad de una estrella</h2>
+
+<p><b>Descripción:</b></p>
+
+<p>Una estrella cambia de tamaño y aumenta su radio de un valor inicial R1 
+a un nuevo radio R2 = 1.1R1.</p>
+
+<p>
+Se desea calcular:
+<br>
+a) El porcentaje de aumento del volumen.
+<br>
+b) El porcentaje de cambio en la densidad de la estrella.
+</p>
+
+<p>
+Datos del problema:
+<br>
+• Radio inicial = R1
+<br>
+• Radio final = 1.1R1
+<br>
+• La masa de la estrella permanece constante
+</p>
+
+</section>
+
+<section class="formulas">
+<h2>Fórmula</h2>
+
+<p>
+Volumen de una esfera:
+<br><br>
+
+V = (4/3)πR³
+<br><br>
+
+Relación de volúmenes:
+<br><br>
+
+V2 / V1 = (R2 / R1)³
+<br><br>
+
+Densidad:
+<br><br>
+
+ρ = m / V
+</p>
+
+</section>
+
+<section class="datos">
+<h2>Datos:</h2>
+
+<p>
+R2 = 1.1R1
+<br>
+m = constante
+</p>
+
+</section>
+
+<section class="calculos">
+<h2>Solución</h2>
+
+<p>
+
+Se calcula el cambio de volumen:
+<br><br>
+
+V2/V1 = (1.1)³
+<br><br>
+
+V2/V1 = 1.331
+<br><br>
+
+Aumento porcentual:
+<br><br>
+
+(1.331 - 1) × 100
+<br><br>
+
+Ahora se calcula el cambio de densidad:
+<br><br>
+
+ρ2/ρ1 = 1 / 1.331
+
+</p>
+
+</section>
+
+<?php
+
+function calcular_volumen(){
+
+$r = 1.1;
+
+$volumen = pow($r,3);
+
+$aumento = ($volumen - 1) * 100;
+
+return $aumento;
+
+}
+
+function calcular_densidad(){
+
+$r = 1.1;
+
+$volumen = pow($r,3);
+
+$densidad = (1 - (1/$volumen)) * 100;
+
+return $densidad;
+
+}
+
+?>
+
+<section class="resultado">
+
+<h2>Resultado:</h2>
+
+<div id="resultadoA"></div>
+
+<?php
+
+print "<h1>El volumen aumentó = "
+. round(calcular_volumen(),2)
+. " % </h1>";
+
+print "<h1>La densidad disminuyó = "
+. round(calcular_densidad(),2)
+. " % </h1>";
+
+?>
+</section>
+</section>
+<footer class="pie">
+Creative Commons versión 3.0 SciSoft 2025
+</footer>
+</section>
+</body>
+</html>
